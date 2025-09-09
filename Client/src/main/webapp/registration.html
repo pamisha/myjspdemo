@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Client Registration</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #f7f7fb;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #111827;
+      --ring: rgba(0,0,0,0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: linear-gradient(180deg, #fafafa, #f2f4f8);
+      color: var(--text);
+    }
+    .wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 32px 16px;
+    }
+    .card {
+      width: 100%;
+      max-width: 520px;
+      background: var(--card);
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px -20px var(--ring);
+    }
+    .header {
+      padding: 24px 24px 8px 24px;
+      border-bottom: 1px solid #eef0f4;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 22px;
+      letter-spacing: 0.2px;
+    }
+    .header p {
+      margin: 6px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    form {
+      padding: 20px 24px 24px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="tel"],
+    select {
+      width: 100%;
+      font-size: 15px;
+      padding: 12px 12px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      outline: none;
+      transition: box-shadow .15s, border-color .15s, background-color .15s;
+      background: #fff;
+    }
+    input:focus, select:focus {
+      border-color: #cbd5e1;
+      box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.08);
+    }
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .btn {
+      appearance: none;
+      border: 0;
+      border-radius: 10px;
+      padding: 12px 16px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: transform .05s ease, box-shadow .15s ease, background-color .15s ease;
+    }
+    .btn.primary {
+      background: var(--primary);
+      color: white;
+      box-shadow: 0 10px 24px -12px var(--ring);
+    }
+    .btn.secondary {
+      background: #f3f4f6;
+      color: #374151;
+    }
+    .btn:active { transform: translateY(1px); }
+    .footnote {
+      padding: 0 24px 20px;
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+    }
+    /* Make decoy fields invisible but present */
+    .decoy-wrapper {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="header">
+        <h1>Client Registration</h1>
+        <p>Enter details to create an account</p>
+      </div>
+
+      <!-- Decoy fields to absorb browser autofill -->
+      <div class="decoy-wrapper" aria-hidden="true">
+        <input type="text" name="decoy-user" autocomplete="username">
+        <input type="password" name="decoy-pass" autocomplete="new-password">
+      </div>
+
+      <form action="RegisterServlet" method="post" autocomplete="off" novalidate>
+        <div class="grid">
+          <div>
+            <label for="full_name">Full Name</label>
+            <input id="full_name" name="full_name" type="text"
+                   placeholder="e.g., Aru Patel"
+                   required autocomplete="off" readonly>
+          </div>
+
+          <div>
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email"
+                   placeholder="name@example.com"
+                   required autocomplete="off" readonly>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="password">Password</label>
+              <input id="password" name="password" type="password"
+                     placeholder="At least 8 characters"
+                     minlength="8" required autocomplete="new-password" readonly>
+              <div class="hint">Use 8+ characters. Avoid common words.</div>
+            </div>
+
+            <div>
+              <label for="gender">Gender</label>
+              <select id="gender" name="gender" required autocomplete="off">
+                <option value="" selected disabled>Select</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="phone">Phone Number</label>
+            <input id="phone" name="phone" type="tel"
+                   placeholder="10-digit mobile number"
+                   inputmode="numeric" pattern="^[6-9]\d{9}$"
+                   required autocomplete="off" readonly>
+            <div class="hint">Indian mobiles only: starts 6–9, 10 digits.</div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn primary">Register</button>
+            <button type="reset" class="btn secondary">Clear</button>
+          </div>
+        </div>
+      </form>
+
+      <div class="footnote">
+        Autofill is disabled for privacy. Your details are used only for registration.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Defensive: unlock fields on user interaction (thwarts many autofill attempts)
+    const unlock = (el) => el && el.hasAttribute('readonly') && el.removeAttribute('readonly');
+    const ids = ['full_name','email','password','phone'];
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('focus', () => unlock(el));
+      el.addEventListener('mousedown', () => unlock(el));
+      el.addEventListener('keydown', () => unlock(el));
+    });
+
+    // Clear any prefilled values on load
+    window.addEventListener('pageshow', () => {
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el && el.value) el.value = '';
+      });
+      // Reset selects too
+      const gender = document.getElementById('gender');
+      if (gender) gender.selectedIndex = 0;
+    });
+
+    // Optional: prevent paste into password for extra caution
+    document.getElementById('password').addEventListener('paste', e => e.preventDefault());
+  </script>
+</body>
+</html>
